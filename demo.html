@@ -3,142 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CryptoLogin · Demo V1 (Legacy)</title>
-    <meta name="description" content="CryptoLogin V1 Demo - Legacy challenge-response authentication">
+    <title>CryptoLogin · Demo moved</title>
+    <meta name="robots" content="noindex">
+    <meta http-equiv="refresh" content="0; url=index.html#demo">
+    <link rel="canonical" href="index.html#demo">
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" type="image/png" href="assets/images/logo.png">
 </head>
 <body>
-
-    <!-- HEADER -->
-    <header class="header">
-        <div class="container">
-            <nav class="nav">
-                <a href="index.html" class="nav__logo">
-                    <img src="assets/images/logo.png" alt="CryptoLogin" height="32">
-                    CryptoLogin
-                </a>
-                <ul class="nav__links">
-                    <li><a href="index.html#features">Features</a></li>
-                    <li><a href="index.html#security">Security</a></li>
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="demo_v2.html" class="btn btn--primary">🧪 Try V2</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
-
-    <!-- WARNING BANNER -->
-    <div style="background: var(--color-warning); color: var(--color-bg); padding: 16px 0; text-align: center; font-weight: 600;">
-        <div class="container">
-            ⚠️ <strong>Legacy Version:</strong> This demo uses V1 (challenge-response).
-            For the recommended zero-knowledge flow, use
-            <a href="demo_v2.html" style="color: var(--color-bg); text-decoration: underline;"><strong>Demo V2</strong></a>.
-        </div>
-    </div>
-
-    <!-- HERO -->
-    <section class="hero" style="min-height: auto; padding: 80px 0;">
-        <div class="container">
-            <div>
-                <span class="hero__badge"> Interactive Demo V1</span>
-                <h1 class="hero__title">
-                    Legacy <span class="hero__title-highlight">Challenge-Response</span>
-                </h1>
-                <p class="hero__subtitle">
-                    Create an account in 2 seconds. One secret. No personal data.
-                    <br><br>
-                    <strong>Note:</strong> V1 uses encrypted challenges. V2 uses HMAC-based zero-knowledge authentication (recommended).
-                </p>
-                <div class="hero__actions">
-                    <a href="demo_v2.html" class="btn btn--primary btn--large">Try Demo V2 →</a>
-                    <a href="index.html" class="btn btn--secondary btn--large">← Back to Home</a>
-                </div>
-            </div>
-            <div class="hero__code-block">
-                <pre><code><span class="code-comment"># V1 Flow (Legacy)</span>
-<span class="code-keyword">1.</span> Client derives user_id from master_secret
-<span class="code-keyword">2.</span> Server generates encrypted challenge
-<span class="code-keyword">3.</span> Client decrypts challenge locally
-<span class="code-keyword">4.</span> Client sends decrypted challenge back
-<span class="code-keyword">5.</span> Server verifies the match
-
-<span class="code-comment"># V2 Flow (Recommended)</span>
-<span class="code-keyword">1.</span> Client derives user_id from master_secret
-<span class="code-keyword">2.</span> Server generates plaintext challenge
-<span class="code-keyword">3.</span> Client computes HMAC(challenge, user_id)
-<span class="code-keyword">4.</span> Server verifies HMAC (zero-knowledge)</code></pre>
-            </div>
-        </div>
-    </section>
-
-    <!-- DEMO V1 -->
-    <section class="demo">
-        <div class="container demo__container">
-            <div class="section-header">
-                <span class="section-header__tag">🧪 Demo V1</span>
-                <h2 class="section-header__title">Interactive Demo</h2>
-                <p class="section-header__subtitle">Create an account in 2 seconds. One secret. No personal data.</p>
-            </div>
-
-            <div id="demoStatus" class="demo__status demo__status--info">🚀 Ready to start</div>
-
-            <div class="demo__form">
-                <div class="demo__field">
-                    <label for="demoSecret">Your Master Secret</label>
-                    <div class="demo__field-wrapper">
-                        <input type="password" id="demoSecret" placeholder="Enter your master secret (min 32 chars)">
-                        <span class="char-counter" id="charCounter">0/32</span>
-                    </div>
-                    <small> This secret never leaves your device. Stored securely.</small>
-                </div>
-                <div class="demo__actions">
-                    <button id="demoRegister" class="btn btn--primary"> Register</button>
-                    <button id="demoLogin" class="btn btn--secondary"> Login</button>
-                    <button id="demoLogout" class="btn btn--danger" style="display:none;">🚪 Logout</button>
-                </div>
-            </div>
-
-            <div class="demo__result" id="demoResult" style="display:none;">
-                <h4>📋 Result</h4>
-                <pre id="demoOutput"></pre>
-            </div>
-
-            <div class="demo__info">
-                <p><strong>💡 How it works?</strong></p>
-                <p>Your secret is used to encrypt your data locally. The server only receives a challenge that only you can decrypt. This is the magic of Passwordless Authentication without Password Storage.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer__grid">
-                <div class="footer__brand">
-                    <span class="footer__logo">🔐 CryptoLogin</span>
-                    <p>Passwordless Authentication.<br>An act of digital care.</p>
-                </div>
-                <div class="footer__links">
-                    <h4>Links</h4>
-                    <ul>
-                        <li><a href="https://github.com/erabytse/CryptoLogin" target="_blank">GitHub</a></li>
-                        <li><a href="https://pypi.org/project/cryptologin/" target="_blank">PyPI</a></li>
-                        <li><a href="https://erabytse.github.io" target="_blank">ERABYTSE</a></li>
-                    </ul>
-                </div>
-                <div class="footer__philosophy">
-                    <h4>Philosophy</h4>
-                    <p>"PoetryCoding™ : code as you write poetry — with restraint, with care."</p>
-                </div>
-            </div>
-            <div class="footer__bottom">
-                <p>© 2026 <a href="https://erabytse.github.io" target="_blank">ERABYTSE</a> — All rights reserved.</p>
-                <p>Made with ❤️ and <a href="https://erabytse.github.io" target="_blank">PoetryCoding</a>.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="js/demo.js"></script>
+    <main class="container" style="padding: 120px 0; text-align: center;">
+        <h1>The demo has moved</h1>
+        <p>This page showed an older login flow, now deprecated.
+        The new demo (V3) is on the home page.</p>
+        <p style="margin-top: 24px;"><a class="btn btn--primary" href="index.html#demo">Open the new demo</a></p>
+    </main>
 </body>
 </html>

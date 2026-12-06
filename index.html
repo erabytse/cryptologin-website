@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CryptoLogin · Zero-Storage Authentication</title>
-    <meta name="description" content="Passwordless authentication where the server stores zero secrets. No hashes, no emails, no breaches.">
+    <title>CryptoLogin · Passwordless login with a database worth nothing to attackers</title>
+    <meta name="description" content="Open-source passwordless authentication for FastAPI and JavaScript. The server stores public keys only: a stolen database cannot be used to log in.">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/v3.css">
     <link rel="icon" type="image/png" href="assets/images/logo.png">
 </head>
 <body>
@@ -19,10 +20,10 @@
                     CryptoLogin
                 </a>
                 <ul class="nav__links">
-                    <li><a href="#philosophie">Philosophy</a></li>
-                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how">How it works</a></li>
+                    <li><a href="#ecosystem">Packages</a></li>
                     <li><a href="#security">Security</a></li>
-                    <li><a href="demo_v2.html" class="btn btn--primary">🧪 Try it now</a></li>
+                    <li><a href="#demo" class="btn btn--primary">🧪 Try the demo</a></li>
                 </ul>
             </nav>
         </div>
@@ -32,208 +33,142 @@
     <section class="hero">
         <div class="container">
             <div>
-                <span class="hero__badge">✨ Zero-Storage Authentication</span>
+                <span class="hero__badge">Open source · MIT · Self-hosted</span>
                 <h1 class="hero__title">
-                    The server knows <span class="hero__title-highlight">nothing</span>.
-                    <br>Not even a hash.
+                    Passwordless login.
+                    <br>A database <span class="hero__title-highlight">worth nothing</span> to attackers.
                 </h1>
                 <p class="hero__subtitle">
-                    CryptoLogin is a passwordless authentication system where the server stores
-                    <span class="hero__subtitle-highlight">zero secrets</span>.
-                    No password hashes. No emails. No recovery tokens.
-                    <br>Just a <code>user_id</code> derived from your <code>master_secret</code>,
-                    and authentication proven cryptographically via HMAC.
+                    CryptoLogin replaces passwords with a <span class="hero__subtitle-highlight">digital signature</span>.
+                    Your users keep a master secret on their device; your server keeps only
+                    public keys. If your database leaks, nobody can use it to log in.
+                    No password hashes, no email addresses, no reset tokens.
                 </p>
                 <div class="hero__actions">
-                    <a href="demo_v2.html" class="btn btn--primary btn--large">Start the Demo V2</a>
-                    <a href="https://github.com/erabytse/CryptoLogin" class="btn btn--secondary btn--large" target="_blank">⭐ GitHub</a>
+                    <a href="#demo" class="btn btn--primary btn--large">Try the live demo</a>
+                    <a href="https://github.com/erabytse/CryptoLogin" class="btn btn--secondary btn--large" target="_blank" rel="noopener">GitHub</a>
                 </div>
             </div>
             <div class="hero__code-block">
-                <pre><code><span class="code-comment"># Zero-Storage Authentication in 3 lines</span>
-<span class="code-keyword">from</span> cryptologin <span class="code-keyword">import</span> CryptoLogin
+                <pre><code><span class="code-comment">// Browser: npm install cryptologin-client</span>
+<span class="code-keyword">import</span> { createClient } <span class="code-keyword">from</span> <span class="code-string">"cryptologin-client"</span>;
 
-auth = CryptoLogin()
-user_id = auth.register(<span class="code-string">"my-secret"</span>)
+<span class="code-keyword">const</span> auth = createClient({ baseURL: <span class="code-string">"https://your-api/api/v1"</span> });
 
-<span class="code-comment"># That's it. The server stores nothing.</span>
-<span class="code-comment"># No hashes. No emails. No passwords.</span></code></pre>
+<span class="code-keyword">await</span> auth.registerV3(secret); <span class="code-comment">// sends a public key</span>
+<span class="code-keyword">await</span> auth.loginV3(secret);    <span class="code-comment">// signs a one-time challenge</span>
+
+<span class="code-comment">// The secret never leaves the browser.</span></code></pre>
             </div>
         </div>
     </section>
 
-    <!-- PHILOSOPHIE -->
-    <section class="philosophie" id="philosophie">
+    <!-- PROBLEM -->
+    <section class="features" id="why">
         <div class="container">
             <div class="section-header">
-                <span class="section-header__tag">Our Vision</span>
-                <h2 class="section-header__title">Authentication as an Act of Care</h2>
-            </div>
-            <div class="philosophie__grid">
-                <div class="philosophie__card">
-                    <div class="philosophie__icon">🕊️</div>
-                    <h3>Lightness</h3>
-                    <p>One secret to remember. No more forgotten passwords, no more lost emails, no more password managers.</p>
-                </div>
-                <div class="philosophie__card">
-                    <div class="philosophie__icon">🛡️</div>
-                    <h3>Protection</h3>
-                    <p>Your secret never leaves your device. The server knows nothing about it. Zero-knowledge inspired.</p>
-                </div>
-                <div class="philosophie__card">
-                    <div class="philosophie__icon">🌱</div>
-                    <h3>Durability</h3>
-                    <p>A system that respects your data. No trackers, no third-party dependencies, no vendor lock-in.</p>
-                </div>
-            </div>
-            <div class="philosophie__quote">
-                <blockquote>"PoetryCoding™ — It is not a method. It is an approach. Code as you would write poetry: with restraint, with care."</blockquote>
-                <cite>— erabytse, founder of the PoetryCoding movement</cite>
-            </div>
-        </div>
-    </section>
-
-    <!-- FEATURES -->
-    <section class="features" id="features">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-header__tag">⚡ Why CryptoLogin</span>
-                <h2 class="section-header__title">What Makes It Different</h2>
+                <span class="section-header__tag">Why it matters</span>
+                <h2 class="section-header__title">Every login database is a target</h2>
+                <p class="section-header__subtitle">Classic authentication stores something an attacker can reuse. CryptoLogin is designed so that it does not.</p>
             </div>
             <div class="features__grid">
                 <div class="features__item">
-                    <div class="features__icon">🔐</div>
-                    <h3>Zero-Storage Authentication</h3>
-                    <p>The server never stores your secret. Only a derived <code>user_id</code> and temporary challenges.</p>
+                    <div class="features__icon">🗄️</div>
+                    <h3>Leaked hashes get cracked</h3>
+                    <p>Password hashes are guessed offline, and reused passwords open other accounts. CryptoLogin stores no password and no hash.</p>
                 </div>
                 <div class="features__item">
                     <div class="features__icon">📧</div>
-                    <h3>No Email Required</h3>
-                    <p>Done with spam, verifications, and lost passwords. Your identity is your secret.</p>
+                    <h3>Personal data is a liability</h3>
+                    <p>Emails and phone numbers must be protected, declared and eventually leaked. CryptoLogin needs neither.</p>
                 </div>
                 <div class="features__item">
-                    <div class="features__icon">🔑</div>
-                    <h3>One Master Secret</h3>
-                    <p>Just one secret for your entire digital life. Derived locally via PBKDF2-SHA512.</p>
-                </div>
-                <div class="features__item">
-                    <div class="features__icon">️</div>
-                    <h3>Standard Primitives</h3>
-                    <p>Built on <code>hashlib</code>, <code>hmac</code>, and Web Crypto API. No custom cryptography.</p>
-                </div>
-                <div class="features__item">
-                    <div class="features__icon"></div>
-                    <h3>Fast & Simple</h3>
-                    <p>HMAC-SHA256 verification (~1ms). 3 API endpoints. 2 SDKs (Python + JavaScript).</p>
-                </div>
-                <div class="features__item">
-                    <div class="features__icon">🌍</div>
-                    <h3>Open Source & Self-Hosted</h3>
-                    <p>MIT License. Run it on your own infrastructure. No vendor lock-in, no SaaS dependency.</p>
+                    <div class="features__icon">🔁</div>
+                    <h3>Stolen sessions live too long</h3>
+                    <p>CryptoLogin sessions are random tokens, stored hashed, with an expiry, and revocable at logout.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SECURITY -->
-    <section class="security" id="security">
+    <!-- HOW IT WORKS -->
+    <section class="security" id="how">
         <div class="container">
             <div class="section-header">
-                <span class="section-header__tag">🔒 Security Model</span>
-                <h2 class="section-header__title">A Digital Fortress</h2>
+                <span class="section-header__tag">How it works</span>
+                <h2 class="section-header__title">Four steps, standard cryptography</h2>
+                <p class="section-header__subtitle">Ed25519 signatures and PBKDF2, both built into every modern browser. No custom algorithm.</p>
             </div>
-            <div class="security__grid">
-                <div class="security__card">
-                    <h3>PBKDF2-SHA512</h3>
-                    <p>100,000 iterations for key derivation. Memory-hard, resistant to GPU attacks.</p>
-                    <span class="security__badge">NIST SP 800-132</span>
-                </div>
-                <div class="security__card">
-                    <h3>HMAC-SHA256</h3>
-                    <p>Challenge-response authentication. Constant-time comparison to prevent timing attacks.</p>
-                    <span class="security__badge">RFC 2104</span>
-                </div>
-                <div class="security__card">
-                    <h3>Zero-Knowledge Inspired</h3>
-                    <p>The <code>master_secret</code> never leaves the client. The server only knows a derived <code>user_id</code>.</p>
-                    <span class="security__badge">Client-side only</span>
-                </div>
-                <div class="security__card">
-                    <h3>Breach-Resistant</h3>
-                    <p>If the database is leaked, there's nothing to exploit. No hashes, no emails, no secrets.</p>
-                    <span class="security__badge">Nothing to steal</span>
-                </div>
-            </div>
+            <ol class="v3-steps">
+                <li class="v3-steps__item">
+                    <span class="v3-steps__num">1</span>
+                    <h3>Derive a key pair, locally</h3>
+                    <p>The browser turns the master secret into an Ed25519 key pair (PBKDF2-SHA256, 600,000 iterations, a salt per user).</p>
+                    <span class="v3-steps__where">In the browser</span>
+                </li>
+                <li class="v3-steps__item">
+                    <span class="v3-steps__num">2</span>
+                    <h3>Register the public key</h3>
+                    <p>The server stores the user ID, the public key and the salt, plus a signature proving the key is really yours.</p>
+                    <span class="v3-steps__where">Sent to the server</span>
+                </li>
+                <li class="v3-steps__item">
+                    <span class="v3-steps__num">3</span>
+                    <h3>Sign a one-time challenge</h3>
+                    <p>At login the server sends a random challenge, valid 60 seconds and usable once. The browser signs it.</p>
+                    <span class="v3-steps__where">Round trip</span>
+                </li>
+                <li class="v3-steps__item">
+                    <span class="v3-steps__num">4</span>
+                    <h3>Get a revocable session</h3>
+                    <p>The server checks the signature with the stored public key and returns a random token. It keeps only its hash.</p>
+                    <span class="v3-steps__where">Sent to the browser</span>
+                </li>
+            </ol>
         </div>
     </section>
 
-    <!-- COMPARISON -->
-    <section class="comparison">
+    <!-- WHAT THE SERVER STORES -->
+    <section class="comparison" id="stores">
         <div class="container">
             <div class="section-header">
-                <span class="section-header__tag">📊 Comparison</span>
-                <h2 class="section-header__title">CryptoLogin vs the Rest</h2>
+                <span class="section-header__tag">What a leak would expose</span>
+                <h2 class="section-header__title">Classic login vs CryptoLogin</h2>
             </div>
             <div class="comparison__table-wrapper">
                 <table class="comparison__table">
                     <thead>
                         <tr>
-                            <th>Feature</th>
-                            <th>CryptoLogin</th>
-                            <th>Auth0</th>
-                            <th>Firebase</th>
-                            <th>Clerk</th>
+                            <th>Stored on the server</th>
+                            <th>Password + email login</th>
+                            <th>CryptoLogin (V3)</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr>
-                            <td>Zero-Storage Auth</td>
-                            <td class="comparison__yes">✅</td>
-                            <td class="comparison__no">❌</td>
-                            <td class="comparison__no">❌</td>
-                            <td class="comparison__no">❌</td>
+                            <td>Credential</td>
+                            <td>Password hash (can be cracked offline)</td>
+                            <td class="comparison__yes">Public key (cannot be used to log in)</td>
                         </tr>
                         <tr>
-                            <td>No Email Required</td>
-                            <td class="comparison__yes">✅</td>
-                            <td class="comparison__no">❌</td>
-                            <td class="comparison__no">❌</td>
-                            <td class="comparison__no">❌</td>
+                            <td>Personal data</td>
+                            <td>Email address, often more</td>
+                            <td class="comparison__yes">None</td>
                         </tr>
                         <tr>
-                            <td>No Password Storage</td>
-                            <td class="comparison__yes">✅</td>
-                            <td class="comparison__no">❌</td>
-                            <td class="comparison__no">❌</td>
-                            <td class="comparison__no">❌</td>
+                            <td>Sessions</td>
+                            <td>Varies</td>
+                            <td class="comparison__yes">SHA-256 of random tokens, with expiry</td>
                         </tr>
                         <tr>
-                            <td>Open Source</td>
-                            <td class="comparison__yes">✅</td>
-                            <td class="comparison__no">❌</td>
-                            <td class="comparison__no">❌</td>
-                            <td class="comparison__no">❌</td>
+                            <td>Login proof</td>
+                            <td>The password itself crosses the network</td>
+                            <td class="comparison__yes">A signature over a one-time challenge</td>
                         </tr>
                         <tr>
-                            <td>Self-Hosting</td>
-                            <td class="comparison__yes">✅</td>
-                            <td class="comparison__no">❌</td>
-                            <td class="comparison__no">❌</td>
-                            <td class="comparison__no">❌</td>
-                        </tr>
-                        <tr>
-                            <td>Standard Primitives</td>
-                            <td class="comparison__yes">✅</td>
-                            <td>⚠️</td>
-                            <td>⚠️</td>
-                            <td>⚠️</td>
-                        </tr>
-                        <tr>
-                            <td>Price</td>
-                            <td class="comparison__price">💰 Free</td>
-                            <td class="comparison__price">💰💰💰</td>
-                            <td class="comparison__price">💰💰</td>
-                            <td class="comparison__price">💰💰💰</td>
+                            <td>Account recovery</td>
+                            <td class="comparison__yes">"Forgot password" by email</td>
+                            <td class="comparison__no">None: a lost secret means a lost account</td>
                         </tr>
                     </tbody>
                 </table>
@@ -241,84 +176,194 @@ user_id = auth.register(<span class="code-string">"my-secret"</span>)
         </div>
     </section>
 
-    <!-- DEMO V1 (Legacy) -->
+    <!-- DEMO -->
     <section class="demo" id="demo">
         <div class="container demo__container">
             <div class="section-header">
-                <span class="section-header__tag">🧪 Interactive Demo</span>
-                <h2 class="section-header__title">Try it Now</h2>
-                <p class="section-header__subtitle">Create an account in 2 seconds. One master secret. No personal data.</p>
+                <span class="section-header__tag">🧪 Live demo · V3</span>
+                <h2 class="section-header__title">See exactly what crosses the network</h2>
+                <p class="section-header__subtitle">This demo talks to a real CryptoLogin server. Every request is shown below, so you can check that your secret is never sent.</p>
             </div>
 
-            <div id="demoStatus" class="demo__status demo__status--info">🚀 Ready to start</div>
+            <div id="v3Status" class="demo__status demo__status--info">Loading…</div>
 
             <div class="demo__form">
                 <div class="demo__field">
-                    <label for="demoSecret">Your Master Secret</label>
+                    <label for="v3Secret">Your master secret</label>
                     <div class="demo__field-wrapper">
-                        <input type="password" id="demoSecret" placeholder="Enter your master secret (min 32 chars)">
-                        <span class="char-counter" id="charCounter">0/32</span>
+                        <input type="password" id="v3Secret" autocomplete="off" spellcheck="false" placeholder="At least 32 characters">
+                        <span class="char-counter" id="v3Counter">0/32</span>
                     </div>
-                    <small> This secret will never be sent in plain text. Stored securely.</small>
+                    <small>
+                        Use a throwaway secret for this demo.
+                        <button type="button" id="v3Generate" class="v3-link">Generate a strong one</button>
+                        ·
+                        <button type="button" id="v3Toggle" class="v3-link">Show</button>
+                    </small>
                 </div>
                 <div class="demo__actions">
-                    <button id="demoRegister" class="btn btn--primary">📝 Register</button>
-                    <button id="demoLogin" class="btn btn--secondary">🔑 Log In</button>
-                    <button id="demoLogout" class="btn btn--danger" style="display:none;">🚪 Log Out</button>
+                    <button id="v3Register" class="btn btn--primary">📝 Create account</button>
+                    <button id="v3Login" class="btn btn--secondary">🔑 Log in</button>
+                    <button id="v3Logout" class="btn btn--danger" hidden>🚪 Log out</button>
                 </div>
             </div>
 
-            <div class="demo__result" id="demoResult" style="display:none;">
-                <h4>📋 Results</h4>
-                <pre id="demoOutput"></pre>
+            <div class="v3-panels">
+                <div class="v3-panel">
+                    <h4>Computed in your browser</h4>
+                    <dl class="v3-kv" id="v3Local">
+                        <dt>user_id</dt><dd>—</dd>
+                        <dt>public key</dt><dd>—</dd>
+                        <dt>key derivation</dt><dd>—</dd>
+                    </dl>
+                </div>
+                <div class="v3-panel">
+                    <h4>Secret sent to the server?</h4>
+                    <p class="v3-check" id="v3Check">No request yet.</p>
+                </div>
+            </div>
+
+            <div class="v3-log" aria-live="polite">
+                <div class="v3-log__head">
+                    <h4>Network log</h4>
+                    <button type="button" id="v3Clear" class="v3-link">Clear</button>
+                </div>
+                <ol id="v3Log" class="v3-log__list"></ol>
             </div>
 
             <div class="demo__info">
-                <p><strong>💡 How does it work?</strong></p>
-                <p>Your secret is used to encrypt your data locally. The server only receives a challenge that only you can decrypt. This is the magic of Passwordless Authentication without Password Storage.</p>
+                <p><strong>Good to know</strong></p>
+                <p>Key derivation is deliberately slow (600,000 iterations, up to a second on a phone) to make guessing secrets expensive.
+                The demo needs Ed25519 in Web Crypto: Chrome 137+, Firefox 129+, Safari 17+.
+                Demo accounts may be deleted at any time.</p>
             </div>
         </div>
     </section>
 
-    <!-- DEMO V2 (Recommended) -->
-    <section class="demo">
-        <div class="container demo__container">
+    <!-- ECOSYSTEM -->
+    <section class="features" id="ecosystem">
+        <div class="container">
             <div class="section-header">
-                <span class="section-header__tag">🧪 Demo V2 · Recommended</span>
-                <h2 class="section-header__title">Zero-Knowledge Flow</h2>
-                <p class="section-header__subtitle">The master secret never leaves your browser. Authentication proven via HMAC.</p>
+                <span class="section-header__tag">The packages</span>
+                <h2 class="section-header__title">Three packages, one job each</h2>
+                <p class="section-header__subtitle">They share a written protocol and test vectors, so the Python server and the JavaScript client compute exactly the same values.</p>
             </div>
+            <div class="v3-packages">
+                <article class="v3-package">
+                    <h3>cryptologin</h3>
+                    <p class="v3-package__role">The server · Python / FastAPI</p>
+                    <p>Registration, one-time challenges, signature checks and sessions, ready as an HTTP API.</p>
+                    <pre><code>pip install cryptologin</code></pre>
+                    <p class="v3-package__links"><a href="https://pypi.org/project/cryptologin/" target="_blank" rel="noopener">PyPI</a> · <a href="https://github.com/erabytse/CryptoLogin" target="_blank" rel="noopener">GitHub</a></p>
+                </article>
+                <article class="v3-package">
+                    <h3>cryptologin-client</h3>
+                    <p class="v3-package__role">The client · JavaScript / TypeScript</p>
+                    <p>Derives the keys and signs challenges in the browser with Web Crypto. Three calls: register, log in, log out.</p>
+                    <pre><code>npm install cryptologin-client</code></pre>
+                    <p class="v3-package__links"><a href="https://www.npmjs.com/package/cryptologin-client" target="_blank" rel="noopener">npm</a> · <a href="https://github.com/erabytse/cryptologin-client" target="_blank" rel="noopener">GitHub</a></p>
+                </article>
+                <article class="v3-package">
+                    <h3>flash512-vanguard</h3>
+                    <p class="v3-package__role">Data at rest · Python</p>
+                    <p>AES-256-GCM and Argon2id behind two calls, <code>protect()</code> and <code>open()</code>, with a versioned token format.</p>
+                    <pre><code>pip install flash512-vanguard</code></pre>
+                    <p class="v3-package__links"><a href="https://pypi.org/project/flash512-vanguard/" target="_blank" rel="noopener">PyPI</a> · <a href="https://github.com/erabytse/flash512-vanguard" target="_blank" rel="noopener">GitHub</a></p>
+                </article>
+            </div>
+        </div>
+    </section>
 
-            <div id="demoStatus2" class="demo__status demo__status--info">🚀 Ready to start</div>
-
-            <div class="demo__form">
-                <div class="demo__field">
-                    <label for="demoSecret2">Your Master Secret</label>
-                    <div class="demo__field-wrapper">
-                        <input type="password" id="demoSecret2" placeholder="Enter your master secret (min 32 chars)">
-                        <span class="char-counter2" id="charCounter2">0/32</span>
-                    </div>
-                    <small>🔒 This secret never leaves your browser. It's used locally via Web Crypto API.</small>
+    <!-- QUICK START -->
+    <section class="security" id="start">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-header__tag">Quick start</span>
+                <h2 class="section-header__title">Running in five minutes</h2>
+            </div>
+            <div class="v3-code-grid">
+                <div>
+                    <h3>1. Start the server</h3>
+                    <pre class="v3-code"><code>pip install cryptologin
+export CRYPTOLOGIN_SECRET_KEY=$(python -c "import secrets; print(secrets.token_hex(32))")
+export FLASH512_VANGUARD_CORE=$(python -c "import secrets; print(secrets.token_hex(32))")
+cryptologin run --port 8000
+# OpenAPI docs: http://localhost:8000/docs</code></pre>
                 </div>
-                <div class="demo__actions">
-                    <button id="demoRegister2" class="btn btn--primary">📝 Register (V2)</button>
-                    <button id="demoLogin2" class="btn btn--secondary">🔑 Login (V2)</button>
-                    <button id="demoLogout2" class="btn btn--danger" style="display:none;">🚪 Logout</button>
+                <div>
+                    <h3>2. Log in from the browser</h3>
+                    <pre class="v3-code"><code>import { createClient } from "cryptologin-client";
+
+const auth = createClient({ baseURL: "http://localhost:8000/api/v1" });
+await auth.registerV3(secret);
+const session = await auth.loginV3(secret);
+// fetch(..., { headers: { Authorization: `Bearer ${session.sessionId}` } })
+await auth.logoutV3();</code></pre>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <div class="demo__result" id="demoResult2" style="display:none;">
-                <h4>📋 Results</h4>
-                <pre id="demoOutput2"></pre>
+    <!-- SECURITY & HONESTY -->
+    <section class="features" id="security">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-header__tag">🔒 Security, honestly</span>
+                <h2 class="section-header__title">What it protects, and what it does not</h2>
             </div>
+            <div class="v3-two-col">
+                <div class="v3-panel">
+                    <h4>Protected</h4>
+                    <ul class="v3-list">
+                        <li>A full copy of the database cannot be used to log in.</li>
+                        <li>A captured login request cannot be replayed.</li>
+                        <li>Login errors do not reveal whether an account exists.</li>
+                        <li>Sessions expire and can be revoked.</li>
+                    </ul>
+                </div>
+                <div class="v3-panel">
+                    <h4>Not protected</h4>
+                    <ul class="v3-list">
+                        <li>A lost master secret: there is no recovery, by design.</li>
+                        <li>A weak secret: use long random ones, from a password manager.</li>
+                        <li>Malware on the user's device, or a phishing page asking for the secret.</li>
+                        <li>CryptoLogin has not been independently audited yet.</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="v3-note">
+                Versions up to 2.1.9 had a weakness in the V2 login flow, fixed by V3 in 2.2.0.
+                Read the <a href="https://github.com/erabytse/CryptoLogin/blob/main/docs/threat_model.md" target="_blank" rel="noopener">threat model</a>,
+                the <a href="https://github.com/erabytse/CryptoLogin/blob/main/docs/protocol_v3.md" target="_blank" rel="noopener">protocol specification</a>
+                and the <a href="https://github.com/erabytse/CryptoLogin/blob/main/SECURITY.md" target="_blank" rel="noopener">security policy</a>.
+            </p>
+        </div>
+    </section>
 
-            <div class="demo__info">
-                <p><strong> How it works (V2 - Real Flow)</strong></p>
-                <p>1. Your secret is used locally to derive a <code>user_id</code> (via Web Crypto API).<br>
-                2. The server only sees the <code>user_id</code> and generates a random challenge.<br>
-                3. Your browser computes HMAC-SHA256(challenge, user_id).<br>
-                4. The server verifies the HMAC without knowing your secret.<br><br>
-                <strong>The master secret NEVER leaves your browser.</strong></p>
+    <!-- FAQ -->
+    <section class="security" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-header__tag">FAQ</span>
+                <h2 class="section-header__title">Questions developers ask</h2>
+            </div>
+            <div class="v3-faq">
+                <details>
+                    <summary>Is this the same as passkeys (WebAuthn)?</summary>
+                    <p>Same family: login by signature, public key on the server. Passkeys keep the private key in the device or a password manager; CryptoLogin re-derives it from a secret the user knows, so it works on any device without syncing. Passkeys also bind the login to your domain, which protects against phishing; CryptoLogin does not yet. Passkey support is on the roadmap.</p>
+                </details>
+                <details>
+                    <summary>What happens if a user forgets the master secret?</summary>
+                    <p>The account cannot be recovered: the server holds nothing that could rebuild it. This is the price of a database with nothing to steal. CryptoLogin fits users who use a password manager or hardware key, not consumer apps that need "Forgot password".</p>
+                </details>
+                <details>
+                    <summary>Do I need flash512-vanguard to use CryptoLogin?</summary>
+                    <p>It is installed with the server and used for data the server must encrypt itself. The login flow (V3) relies on Ed25519 and PBKDF2 from standard libraries.</p>
+                </details>
+                <details>
+                    <summary>Can I use it in production?</summary>
+                    <p>It is in Beta and not audited. Use it where a security review by your team is acceptable, follow the deployment checklist in SECURITY.md, and keep it up to date.</p>
+                </details>
             </div>
         </div>
     </section>
@@ -328,32 +373,31 @@ user_id = auth.register(<span class="code-string">"my-secret"</span>)
         <div class="container">
             <div class="footer__grid">
                 <div class="footer__brand">
-                    <span class="footer__logo"> CryptoLogin</span>
-                    <p>Zero-Storage Authentication.<br>An act of digital care.</p>
+                    <span class="footer__logo">CryptoLogin</span>
+                    <p>Passwordless authentication<br>with nothing worth stealing.</p>
                 </div>
                 <div class="footer__links">
                     <h4>Links</h4>
                     <ul>
-                        <li><a href="https://github.com/erabytse/CryptoLogin" target="_blank">GitHub</a></li>
-                        <li><a href="https://pypi.org/project/cryptologin/" target="_blank">PyPI</a></li>
-                        <li><a href="https://www.npmjs.com/package/cryptologin-client" target="_blank">npm</a></li>
-                        <li><a href="https://erabytse.github.io" target="_blank">ERABYTSE</a></li>
+                        <li><a href="https://github.com/erabytse/CryptoLogin" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a href="https://pypi.org/project/cryptologin/" target="_blank" rel="noopener">PyPI</a></li>
+                        <li><a href="https://www.npmjs.com/package/cryptologin-client" target="_blank" rel="noopener">npm</a></li>
+                        <li><a href="https://api.docudeeper.com/docs" target="_blank" rel="noopener">API documentation</a></li>
                     </ul>
                 </div>
                 <div class="footer__philosophy">
                     <h4>Philosophy</h4>
-                    <p>"PoetryCoding™ : code as you write poetry — with restraint, with care."</p>
+                    <p>"PoetryCoding: code as you write poetry — with restraint, with care."</p>
                 </div>
             </div>
             <div class="footer__bottom">
-                <p>© 2026 <a href="https://erabytse.github.io" target="_blank">ERABYTSE</a> — All rights reserved.</p>
-                <p>Made with ❤️ and <a href="https://erabytse.github.io" target="_blank">PoetryCoding</a>.</p>
+                <p>© 2026 <a href="https://erabytse.github.io" target="_blank" rel="noopener">ERABYTSE</a> · MIT License</p>
+                <p>Report vulnerabilities privately: see <a href="https://github.com/erabytse/CryptoLogin/blob/main/SECURITY.md" target="_blank" rel="noopener">SECURITY.md</a>.</p>
             </div>
         </div>
     </footer>
 
     <script src="js/main.js"></script>
-    <script type="module" src="js/demo.js"></script>
-    <script type="module" src="js/demo-v2.js"></script>
+    <script type="module" src="js/demo-v3.js"></script>
 </body>
 </html>
