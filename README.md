@@ -1,31 +1,31 @@
-# CryptoLogin Website
+# CryptoLogin website
 
-**Zero-Storage Authentication Client SDK** - The server knows absolutely nothing about your users.
+Source of <https://erabytse.github.io/cryptologin-website/>: the landing page and live demo of
+[CryptoLogin](https://github.com/erabytse/CryptoLogin), passwordless authentication where the server
+stores public keys only.
 
-Client-side JavaScript SDK for [CryptoLogin](https://github.com/erabytse/CryptoLogin) - Zero-Knowledge-Inspired Passwordless Authentication.
+## What is here
 
-<div align="center">
+| Path | Purpose |
+| ---- | ------- |
+| `index.html` | Landing page and live demo (V3 flow) |
+| `js/demo-v3.js` | Demo logic. Uses [`cryptologin-client`](https://www.npmjs.com/package/cryptologin-client) 1.3.0 from jsDelivr and shows every request it sends |
+| `css/style.css`, `css/v3.css` | Styles (palette in `style.css`, V3 components in `v3.css`) |
+| `demo.html`, `demo_v2.html` | Redirects to the new demo (the V1/V2 demos are retired) |
+| `js/main.js` | Navigation and scrolling |
 
-## The time is now ripe for it
+## Run locally
 
-**Stop storing password hashes. With CryptoLogin, the server only stores encrypted challenges. The master secret is used once at registration, then forgotten. At login, no secret ever crosses the network.**
+```bash
+python -m http.server 5500
+# open http://localhost:5500
+```
 
-<img src="https://raw.githubusercontent.com/erabytse/CryptoLogin/main/images/CryptoLogin.gif" width="320" height="170" alt="CryptoLogin"/>
+On `localhost`, the demo calls a local API at `http://localhost:8000/api/v1`
+(`pip install cryptologin && cryptologin run --port 8000`). Elsewhere it calls `https://api.docudeeper.com/api/v1`.
 
-CryptoLogin uses a challenge-response mechanism inspired by Zero-Knowledge principles.
-The server never stores your secret. Your secret never leaves your device.
+The demo needs Ed25519 in Web Crypto: Chrome 137+, Firefox 129+, Safari 17+.
 
-</div>
+## License
 
----
-
-#
-
-<div align="center">
-Built with ❤️ by erabytse
-
-Reinventing Authentication. One Secret at a Time.
-
-A quiet rebellion against digital waste.
-
-</div>
+MIT © [erabytse](https://github.com/erabytse)
